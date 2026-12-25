@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hadee &amp; Dania — RSVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #f9f7f2;
+            --card: #ffffff;
+            --text: #2c2f2d;
+            --muted: #686b66;
+            --sage: #6f7f67;
+            --sage-dark: #54624d;
+            --gold: #c6a96b;
+            --border: #e4dfd4;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 28px 16px 60px;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Montserrat', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            line-height: 1.6;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 680px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 36px rgba(44, 47, 45, 0.06);
+            overflow: hidden;
+        }
+
+        .banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 32px 32px 24px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, #fcfaf5 0%, #ffffff 100%);
+        }
+
+        .hero-eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 8px;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.6rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            margin: 0 0 8px;
+            line-height: 1.1;
+        }
+
+        .hero-divider {
+            width: 48px;
+            height: 1px;
+            background: var(--gold);
+            margin: 14px auto;
+        }
+
+        .hero-details {
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .hero-address {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        form {
+            padding: 36px 36px 44px;
+        }
+
+        @media (max-width: 520px) {
+            form { padding: 28px 22px 36px; }
+            .hero h1 { font-size: 2.1rem; }
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            background: #fdfcf9;
+            color: var(--text);
+            font-family: 'Montserrat', system-ui, sans-serif;
+            font-size: 0.92rem;
+            border-radius: 2px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--sage);
+            box-shadow: 0 0 0 3px rgba(111, 127, 103, 0.12);
+            background: #ffffff;
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .radio-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            background: #fdfcf9;
+            cursor: pointer;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .radio-card input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .radio-card.selected {
+            border-color: var(--sage);
+            background: rgba(111, 127, 103, 0.08);
+            color: var(--sage-dark);
+            font-weight: 500;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px 14px;
+            padding: 4px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .checkbox-item input {
+            accent-color: var(--sage);
+            width: 16px;
+            height: 16px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            margin-top: 10px;
+            padding: 15px 24px;
+            border: none;
+            background: var(--sage);
+            color: #ffffff;
+            font-family: 'Montserrat', system-ui, sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: background 0.2s ease;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--sage-dark);
+        }
+
+        button[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .status.error { color: #9c3d3d; }
+
+        .confirmation {
+            display: none;
+            text-align: center;
+            padding: 52px 32px;
+        }
+
+        .confirmation h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin: 0 0 12px;
+        }
+
+        .confirmation p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            max-width: 420px;
+            margin: 0 auto 24px;
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <!-- Loads the banner image sitting in the same folder -->
+    <img src="banner.jpg" alt="Hadee and Dania — June 26, 2027" class="banner-img" />
+
+    <div class="hero">
+        <div class="hero-eyebrow">Kindly Respond</div>
+        <h1>Hadee &amp; Dania</h1>
+        <div class="hero-divider"></div>
+        <div class="hero-details">Saturday, June 26, 2027</div>
+        <div class="hero-address">55 Rte de Garges, 95200 Sarcelles, France</div>
+    </div>
+
+    <form id="rsvpForm">
+        <div class="field">
+            <label for="fullName">Full Name(s) *</label>
+            <input id="fullName" name="fullName" type="text" placeholder="List everyone in your party" required />
+        </div>
+
+        <div class="field">
+            <label for="email">Email Address *</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="field">
+            <label>Will you be joining us? *</label>
+            <div class="radio-group">
+                <label class="radio-card selected" id="opt-yes">
+                    <input type="radio" name="attending" value="Joyfully Accepts" checked />
+                    Joyfully Accepts
+                </label>
+                <label class="radio-card" id="opt-no">
+                    <input type="radio" name="attending" value="Regretfully Declines" />
+                    Regretfully Declines
+                </label>
+            </div>
+        </div>
+
+        <div id="attending-details">
+            <div class="field">
+                <label for="guestCount">Number of Guests Attending *</label>
+                <input id="guestCount" name="guestCount" type="number" min="1" max="15" value="1" required />
+            </div>
+
+            <div class="field">
+                <label>Dietary Restrictions or Allergies</label>
+                <div class="checkbox-grid">
+                    <label class="checkbox-item"><input type="checkbox" name="dietary" value="Halal" /> Halal</label>
+                    <label class="checkbox-item"><input type="checkbox" name="dietary" value="Vegetarian" /> Vegetarian</label>
+                    <label class="checkbox-item"><input type="checkbox" name="dietary" value="Vegan" /> Vegan</label>
+                    <label class="checkbox-item"><input type="checkbox" name="dietary" value="Gluten-Free" /> Gluten-Free</label>
+                    <label class="checkbox-item"><input type="checkbox" name="dietary" value="Nut Allergy" /> Nut Allergy</label>
+                    <label class="checkbox-item"><input type="checkbox" name="dietary" value="None" /> None</label>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="songRequest">Song Request</label>
+                <input id="songRequest" name="songRequest" type="text" placeholder="What song will get you on the dance floor?" />
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="notes">Note for Hadee &amp; Dania</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Travel plans, questions, or a quick message..."></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn">Send RSVP</button>
+        <div class="status error" id="errorMsg"></div>
+    </form>
+
+    <div class="confirmation" id="confirmationBox">
+        <h2>Thank you!</h2>
+        <div class="hero-divider"></div>
+        <p id="confirmationText">Your RSVP has been received. We cannot wait to celebrate with you on June 26, 2027 in Sarcelles.</p>
+    </div>
+</div>
+
+<script>
+    const SCRIPT_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+
+    const form = document.getElementById('rsvpForm');
+    const optYes = document.getElementById('opt-yes');
+    const optNo = document.getElementById('opt-no');
+    const attendingDetails = document.getElementById('attending-details');
+    const guestCount = document.getElementById('guestCount');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const confirmationBox = document.getElementById('confirmationBox');
+    const confirmationText = document.getElementById('confirmationText');
+
+    function updateAttendanceUI() {
+        const isAttending = form.attending.value === 'Joyfully Accepts';
+        optYes.classList.toggle('selected', isAttending);
+        optNo.classList.toggle('selected', !isAttending);
+        attendingDetails.classList.toggle('hidden', !isAttending);
+        guestCount.required = isAttending;
+    }
+
+    optYes.addEventListener('click', updateAttendanceUI);
+    optNo.addEventListener('click', updateAttendanceUI);
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorMsg.textContent = '';
+
+        if (SCRIPT_URL === 'PASTE_YOUR_WEB_APP_URL_HERE') {
+            errorMsg.textContent = 'Add your Google Apps Script Web App URL in the code first.';
+            return;
+        }
+
+        const isAttending = form.attending.value === 'Joyfully Accepts';
+        const dietary = Array.from(form.querySelectorAll('input[name="dietary"]:checked'))
+            .map((el) => el.value)
+            .join(', ');
+
+        const payload = {
+            fullName: form.fullName.value.trim(),
+            email: form.email.value.trim(),
+            attending: form.attending.value,
+            guestCount: isAttending ? form.guestCount.value : '0',
+            dietary: isAttending ? dietary : '',
+            songRequest: isAttending ? form.songRequest.value.trim() : '',
+            notes: form.notes.value.trim()
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        try {
+            await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+
+            form.style.display = 'none';
+            confirmationText.textContent = isAttending
+                ? 'Your RSVP has been saved. We cannot wait to celebrate with you on June 26, 2027 in Sarcelles.'
+                : 'Thank you for letting us know. We will miss you and appreciate your note.';
+            confirmationBox.style.display = 'block';
+        } catch (err) {
+            errorMsg.textContent = 'Something went wrong while sending your RSVP. Please try again.';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send RSVP';
+        }
+    });
+</script>
+</body>
+</html>
