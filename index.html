@@ -61,12 +61,11 @@
             display: block;
         }
 
-        /* Soft bottom fade so floating buttons stay legible */
         .splash-scrim {
             position: absolute;
             inset: auto 0 0 0;
-            height: 36%;
-            background: linear-gradient(to top, rgba(46, 39, 33, 0.58) 0%, rgba(46, 39, 33, 0.18) 55%, transparent 100%);
+            height: 42%;
+            background: linear-gradient(to top, rgba(46, 39, 33, 0.65) 0%, rgba(46, 39, 33, 0.22) 55%, transparent 100%);
             pointer-events: none;
         }
 
@@ -91,9 +90,7 @@
             transition: background 0.2s ease;
         }
 
-        .audio-btn:hover {
-            background: rgba(250, 247, 242, 0.96);
-        }
+        .audio-btn:hover { background: rgba(250, 247, 242, 0.96); }
 
         .splash-actions {
             position: absolute;
@@ -104,7 +101,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             padding: 0 22px;
         }
 
@@ -114,11 +111,11 @@
             width: 100%;
             max-width: 280px;
             text-align: center;
-            padding: 14px 26px;
+            padding: 13px 24px;
             font-family: 'Montserrat', system-ui, sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 500;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
             text-decoration: none;
             border-radius: 999px;
@@ -139,20 +136,18 @@
         }
 
         .btn-secondary {
-            background: rgba(60, 52, 46, 0.35);
+            background: rgba(60, 52, 46, 0.38);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             color: #faf7f2;
             border: 1px solid rgba(250, 247, 242, 0.55);
-            padding: 10px 22px;
-            font-size: 0.7rem;
+            padding: 10px 20px;
+            font-size: 0.68rem;
         }
 
-        .btn-secondary:hover {
-            background: rgba(60, 52, 46, 0.55);
-        }
+        .btn-secondary:hover { background: rgba(60, 52, 46, 0.58); }
 
-        /* ========== RSVP CARD VIEW ========== */
+        /* ========== CARD VIEWS (RSVP & REMINDER) ========== */
         .rsvp-wrapper {
             display: none;
             width: 100%;
@@ -197,7 +192,7 @@
 
         .rsvp-header h1 {
             font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 2.6rem;
+            font-size: 2.5rem;
             font-weight: 400;
             margin: 0;
             line-height: 1.1;
@@ -212,10 +207,17 @@
 
         .event-meta {
             font-size: 0.82rem;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--muted);
             line-height: 1.7;
+        }
+
+        .reminder-intro {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin: 0 0 24px;
         }
 
         form {
@@ -410,6 +412,7 @@
 
     <div class="splash-actions">
         <button type="button" class="btn-primary" id="openRsvpBtn">RSVP Now</button>
+        <button type="button" class="btn-secondary" id="openReminderBtn">Remind Me to RSVP</button>
         <a
                 class="btn-secondary"
                 href="https://www.google.com/maps/search/?api=1&query=Palais+Royal+Receptions+55+Route+de+Garges+95200+Sarcelles+France"
@@ -424,7 +427,7 @@
 <!-- RSVP CARD -->
 <div class="rsvp-wrapper" id="rsvpView">
     <div class="rsvp-header">
-        <button type="button" class="back-link" id="backToSplashBtn">&larr; Replay Invitation</button>
+        <button type="button" class="back-link" id="backFromRsvpBtn">&larr; Replay Invitation</button>
         <div class="eyebrow">Kindly Respond</div>
         <h1>Dania &amp; Hadee</h1>
         <div class="divider"></div>
@@ -500,17 +503,58 @@
     </div>
 </div>
 
+<!-- REMINDER OPT-IN CARD -->
+<div class="rsvp-wrapper" id="reminderView">
+    <div class="rsvp-header">
+        <button type="button" class="back-link" id="backFromReminderBtn">&larr; Replay Invitation</button>
+        <div class="eyebrow">Not Ready Yet?</div>
+        <h1>Get a Reminder</h1>
+        <div class="divider"></div>
+        <div class="event-meta">Dania &amp; Hadee &bull; June 26, 2027</div>
+    </div>
+
+    <form id="reminderForm">
+        <p class="reminder-intro">
+            Leave your name and email below and we'll send you a friendly reminder before the RSVP deadline.
+        </p>
+
+        <div class="field">
+            <label for="remName">Full Name *</label>
+            <input id="remName" name="remName" type="text" placeholder="Your name" required />
+        </div>
+
+        <div class="field">
+            <label for="remEmail">Email Address *</label>
+            <input id="remEmail" name="remEmail" type="email" placeholder="you@example.com" required />
+        </div>
+
+        <button type="submit" id="reminderSubmitBtn">Remind Me Later</button>
+        <div class="status error" id="reminderErrorMsg"></div>
+    </form>
+
+    <div class="confirmation" id="reminderConfirmationBox">
+        <h2>You're on the list!</h2>
+        <div class="divider"></div>
+        <p>We'll email you a friendly reminder to RSVP before the wedding.</p>
+        <button type="button" class="btn-outline" id="returnHomeFromRemBtn">Replay Invitation</button>
+    </div>
+</div>
+
 <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTvJDyUIrLbh_5asHhMZq7WuaqwX6R7yB-rypx1yo4p-e37eVp9XqmFlgVu0OIQZfJlQ/exec';
 
     const splashView = document.getElementById('splashView');
     const rsvpView = document.getElementById('rsvpView');
+    const reminderView = document.getElementById('reminderView');
     const inviteVideo = document.getElementById('inviteVideo');
     const audioToggleBtn = document.getElementById('audioToggleBtn');
 
     const openRsvpBtn = document.getElementById('openRsvpBtn');
-    const backToSplashBtn = document.getElementById('backToSplashBtn');
+    const openReminderBtn = document.getElementById('openReminderBtn');
+    const backFromRsvpBtn = document.getElementById('backFromRsvpBtn');
+    const backFromReminderBtn = document.getElementById('backFromReminderBtn');
     const returnHomeBtn = document.getElementById('returnHomeBtn');
+    const returnHomeFromRemBtn = document.getElementById('returnHomeFromRemBtn');
 
     const form = document.getElementById('rsvpForm');
     const optYes = document.getElementById('opt-yes');
@@ -522,7 +566,11 @@
     const confirmationBox = document.getElementById('confirmationBox');
     const confirmationText = document.getElementById('confirmationText');
 
-    // Toggle sound on the video
+    const reminderForm = document.getElementById('reminderForm');
+    const reminderSubmitBtn = document.getElementById('reminderSubmitBtn');
+    const reminderErrorMsg = document.getElementById('reminderErrorMsg');
+    const reminderConfirmationBox = document.getElementById('reminderConfirmationBox');
+
     audioToggleBtn.addEventListener('click', () => {
         inviteVideo.muted = !inviteVideo.muted;
         audioToggleBtn.textContent = inviteVideo.muted ? 'Unmute' : 'Mute';
@@ -531,8 +579,11 @@
 
     function showSplash() {
         rsvpView.style.display = 'none';
+        reminderView.style.display = 'none';
         confirmationBox.style.display = 'none';
+        reminderConfirmationBox.style.display = 'none';
         form.style.display = 'block';
+        reminderForm.style.display = 'block';
         splashView.style.display = 'block';
         inviteVideo.currentTime = 0;
         inviteVideo.play().catch(() => {});
@@ -544,13 +595,27 @@
         rsvpView.style.display = 'block';
     });
 
-    backToSplashBtn.addEventListener('click', showSplash);
+    openReminderBtn.addEventListener('click', () => {
+        inviteVideo.pause();
+        splashView.style.display = 'none';
+        reminderView.style.display = 'block';
+    });
+
+    backFromRsvpBtn.addEventListener('click', showSplash);
+    backFromReminderBtn.addEventListener('click', showSplash);
 
     returnHomeBtn.addEventListener('click', () => {
         form.reset();
         updateAttendanceUI();
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send RSVP';
+        showSplash();
+    });
+
+    returnHomeFromRemBtn.addEventListener('click', () => {
+        reminderForm.reset();
+        reminderSubmitBtn.disabled = false;
+        reminderSubmitBtn.textContent = 'Remind Me Later';
         showSplash();
     });
 
@@ -565,6 +630,7 @@
     optYes.addEventListener('click', updateAttendanceUI);
     optNo.addEventListener('click', updateAttendanceUI);
 
+    // Regular RSVP submit
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         errorMsg.textContent = '';
@@ -575,6 +641,7 @@
             .join(', ');
 
         const payload = {
+            type: 'rsvp',
             fullName: form.fullName.value.trim(),
             email: form.email.value.trim(),
             attending: form.attending.value,
@@ -604,6 +671,37 @@
             errorMsg.textContent = 'Something went wrong while sending your RSVP. Please try again.';
             submitBtn.disabled = false;
             submitBtn.textContent = 'Send RSVP';
+        }
+    });
+
+    // Reminder opt-in submit
+    reminderForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        reminderErrorMsg.textContent = '';
+
+        const payload = {
+            type: 'reminder',
+            fullName: reminderForm.remName.value.trim(),
+            email: reminderForm.remEmail.value.trim()
+        };
+
+        reminderSubmitBtn.disabled = true;
+        reminderSubmitBtn.textContent = 'Saving...';
+
+        try {
+            await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+
+            reminderForm.style.display = 'none';
+            reminderConfirmationBox.style.display = 'block';
+        } catch (err) {
+            reminderErrorMsg.textContent = 'Something went wrong. Please try again.';
+            reminderSubmitBtn.disabled = false;
+            reminderSubmitBtn.textContent = 'Remind Me Later';
         }
     });
 </script>
